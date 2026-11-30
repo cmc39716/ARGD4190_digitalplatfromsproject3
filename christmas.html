@@ -1,0 +1,2015 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Magic</title>
+
+<style>
+
+/* =========================
+   GENERAL STYLING
+========================= */
+
+:root {
+  --red: #c5111b;
+  --dark-red: #75090c;
+  --green: #00532e;
+  --gold: #d8ad39;
+  --cream: #fff5d9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(
+    ellipse at center,
+    #e42626,
+    #a30810
+  );
+  color: var(--cream);
+  font-family: Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid #ffe49a;
+  outline-offset: 4px;
+}
+
+/* =========================
+   BOW BACKGROUND
+========================= */
+
+.pattern {
+  position: fixed;
+  inset: -20px;
+  z-index: -2;
+  pointer-events: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='160' viewBox='0 0 180 160'%3E%3Cg fill='none' stroke='%23004c27' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M45 40 C5 45 10 0 32 15 Q46 25 45 40 C85 45 80 0 58 15 Q44 25 45 40 M45 40 Q25 60 34 76 M45 40 Q65 60 56 76'/%3E%3Cpath d='M135 120 C95 125 100 80 122 95 Q136 105 135 120 C175 125 170 80 148 95 Q134 105 135 120 M135 120 Q115 140 124 156 M135 120 Q155 140 146 156'/%3E%3C/g%3E%3C/svg%3E");
+
+  animation: patternMove 40s linear infinite;
+}
+
+@keyframes patternMove {
+  to {
+    background-position: 180px 160px;
+  }
+}
+
+/* =========================
+   PAPER TEXTURE
+========================= */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  z-index: 10;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 6%;
+  border-bottom: 1px solid #ffffff30;
+  background: #75090c55;
+}
+
+.logo {
+  font-size: 13px;
+  letter-spacing: 4px;
+}
+
+nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+main {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.eyebrow {
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 5px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: clamp(45px, 8vw, 100px);
+  font-weight: normal;
+  letter-spacing: -3px;
+  text-shadow: 3px 4px #75090c;
+}
+
+.subtitle {
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin: 15px 0 35px;
+}
+
+/* =========================
+   SNOW GLOBE
+========================= */
+
+.snowglobe {
+  width: min(430px, 85vw);
+  position: relative;
+}
+
+.globe {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 4px solid #c2dcd0;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fafffa 0%,
+    #d8ebe3 35%,
+    #aaccc0 75%,
+    #709c91 100%
+  );
+
+  box-shadow:
+    inset 0 0 35px #557e73,
+    0 15px 40px #38000088;
+
+  cursor: pointer;
+}
+
+/* Glass reflection */
+
+.globe::before {
+  content: "";
+  position: absolute;
+  width: 86%;
+  height: 83%;
+  top: 6%;
+  left: 6%;
+  border-radius: 50%;
+  border-top: 5px solid #ffffffaa;
+  border-left: 7px solid #ffffff99;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.globe::after {
+  content: "";
+  position: absolute;
+  right: 10%;
+  top: 30%;
+  width: 10px;
+  height: 40%;
+  border-radius: 50%;
+  background: #ffffff40;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+.ground {
+  position: absolute;
+  bottom: -4%;
+  left: -5%;
+  width: 110%;
+  height: 22%;
+  background: #fffef7;
+  border-radius: 50%;
+}
+
+/* =========================
+   CHRISTMAS TREE
+========================= */
+
+.tree {
+  position: absolute;
+  top: 6%;
+  width: 100%;
+  height: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  z-index: 2;
+}
+
+.star {
+  background: none;
+  border: none;
+  color: #e8c14c;
+  font-size: clamp(35px, 8vw, 55px);
+  line-height: 1;
+  text-shadow: 2px 2px #947022;
+  transition: 0.4s;
+}
+
+.star:hover {
+  transform: scale(1.15);
+}
+
+.star.lit {
+  color: #fff8a8;
+
+  text-shadow:
+    0 0 10px #ffe249,
+    0 0 25px #ffdf00,
+    0 0 45px #ffdf00;
+}
+
+.gift-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  height: 9%;
+  flex-shrink: 0;
+}
+
+.gift {
+  position: relative;
+  width: clamp(25px, 10vw, 55px);
+  height: 100%;
+  background-color: #008b47;
+  border: 2px solid #00472a;
+  border-radius: 2px;
+
+  box-shadow:
+    inset 0 2px #ffffff55,
+    2px 2px #00000025;
+
+  transition: transform 0.25s,
+              box-shadow 0.25s;
+}
+
+.gift.red {
+  background-color: #e52a35;
+  border-color: #83141a;
+}
+
+/* Wrapping paper patterns */
+
+.gift.horizontal {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 5px,
+    #ffffff70 5px,
+    #ffffff70 6px
+  );
+}
+
+.gift.diagonal {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0px,
+    transparent 5px,
+    #ffffff60 5px,
+    #ffffff60 7px
+  );
+}
+
+.gift.dots {
+  background-image: radial-gradient(
+    #ffffff99 1px,
+    transparent 1px
+  );
+
+  background-size: 9px 9px;
+}
+
+.gift.vertical {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 5px,
+    #ffffff60 5px,
+    #ffffff60 6px
+  );
+}
+
+/* Ribbons */
+
+.gift::before {
+  content: "";
+  position: absolute;
+  left: 45%;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: #ffffff55;
+}
+
+.gift::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 45%;
+  width: 100%;
+  height: 4px;
+  background: #ffffff55;
+}
+
+.gift:hover {
+  transform: scale(1.15) rotate(-3deg);
+  z-index: 6;
+  box-shadow: 0 0 15px #fff8b5;
+}
+
+.gift.opened {
+  border-color: #eac65b;
+  box-shadow: 0 0 8px #ffe49a;
+}
+
+.gift.unwrapping {
+  animation: giftWiggle 0.35s ease;
+}
+
+@keyframes giftWiggle {
+  0%, 100% {
+    transform: scale(1) rotate(0);
+  }
+
+  25% {
+    transform: scale(1.15) rotate(-10deg);
+  }
+
+  75% {
+    transform: scale(1.2) rotate(10deg);
+  }
+}
+
+.trunk {
+  width: 35px;
+  height: 13%;
+  border: 2px solid #744222;
+
+  background: linear-gradient(
+    90deg,
+    #7b462a,
+    #bd8054,
+    #8c5030
+  );
+}
+
+/* =========================
+   FALLING SNOW
+========================= */
+
+.snow-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.snowflake {
+  position: absolute;
+  top: -15px;
+  background: white;
+  border-radius: 50%;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate(0, -20px);
+  }
+
+  to {
+    transform: translate(40px, 460px);
+  }
+}
+
+/* =========================
+   SNOW GLOBE BASE
+========================= */
+
+.base {
+  position: relative;
+  width: 87%;
+  margin: -13px auto 0;
+  padding: 20px 25px;
+
+  background: linear-gradient(
+    to bottom,
+    #f0c33e 0%,
+    #f0c33e 8%,
+    #7c080a 8%,
+    #b80e15 20%,
+    #e93626 40%,
+    #a1090d 80%,
+    #70080a 100%
+  );
+
+  border: 3px solid #740d0d;
+  border-radius: 15px 15px 5px 5px;
+
+  box-shadow:
+    0 10px 0 #65090b,
+    0 18px 25px #00000050;
+
+  z-index: 6;
+}
+
+.nameplate {
+  width: 100%;
+  padding: 13px 5px;
+
+  background: linear-gradient(
+    110deg,
+    #b88819,
+    #ffe49a,
+    #d4a326
+  );
+
+  color: #4f310b;
+  border: 1px solid #a47c21;
+  border-radius: 5px;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.nameplate:hover {
+  filter: brightness(1.2);
+  box-shadow: 0 0 20px #ffe49a88;
+}
+
+/* =========================
+   SHAKE ANIMATION
+========================= */
+
+.shaking {
+  animation: shake 0.65s ease;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: rotate(0);
+  }
+
+  20%, 60% {
+    transform: rotate(-5deg);
+  }
+
+  40%, 80% {
+    transform: rotate(5deg);
+  }
+}
+
+/* =========================
+   INTERACTIVE BUTTONS
+========================= */
+
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.control-button {
+  background: var(--green);
+  color: var(--cream);
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  padding: 13px 20px;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: 0.25s;
+}
+
+.control-button:hover {
+  background: var(--gold);
+  color: var(--dark-red);
+  transform: translateY(-3px);
+}
+
+/* =========================
+   MESSAGES
+========================= */
+
+.message {
+  max-width: 450px;
+  min-height: 45px;
+  margin: 25px auto 0;
+  font-size: 19px;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.message.animate {
+  animation: reveal 0.5s ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gift-counter {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+  color: #ffe49a;
+}
+
+/* =========================
+   PRESENT POPUP BACKGROUND
+========================= */
+
+.gift-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--cream);
+  overflow: hidden;
+}
+
+.gift-overlay[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gift-overlay::backdrop {
+  background: rgba(30, 5, 5, 0.78);
+  backdrop-filter: blur(7px);
+  animation: overlayFade 0.35s ease;
+}
+
+@keyframes overlayFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gift-popup {
+  position: relative;
+  width: min(340px, 90vw);
+  height: 460px;
+}
+
+/* =========================
+   EXPANDING PRESENT
+========================= */
+
+.expanded-gift {
+  --wrapping: #c51b27;
+  --ribbon: #eac65b;
+
+  position: absolute;
+  width: 220px;
+  height: 150px;
+  bottom: 65px;
+  left: calc(50% - 110px);
+
+  animation: expandPresent 0.75s
+    cubic-bezier(0.2, 0.8, 0.3, 1.2)
+    both;
+}
+
+@keyframes expandPresent {
+  0% {
+    transform:
+      translate(var(--start-x), var(--start-y))
+      scale(var(--start-scale))
+      rotate(-10deg);
+  }
+
+  65% {
+    transform: scale(1.12) rotate(5deg);
+  }
+
+  85% {
+    transform: scale(0.97) rotate(-3deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Inside of present */
+
+.present-inside {
+  position: absolute;
+  width: 100%;
+  height: 25px;
+  top: -10px;
+  background: #40180e;
+  border: 4px solid var(--wrapping);
+  border-radius: 4px;
+  z-index: 1;
+}
+
+/* Bottom of present */
+
+.present-body {
+  position: absolute;
+  inset: 0;
+  background-color: var(--wrapping);
+  background-image: var(--paper-pattern);
+  background-size: var(--paper-size, auto);
+  border: 2px solid #00000035;
+
+  box-shadow:
+    inset -18px 0 #00000020,
+    inset 0 -10px #00000015,
+    0 15px 30px #00000050;
+
+  z-index: 3;
+}
+
+/* Gold ribbons */
+
+.present-body::after,
+.present-lid::after {
+  content: "";
+  position: absolute;
+  left: 42%;
+  top: 0;
+  width: 16%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #b48b2d,
+    #e9c65c,
+    #fff0a0,
+    #d6a83c
+  );
+}
+
+/* =========================
+   POPPING PRESENT LID
+========================= */
+
+.present-lid {
+  position: absolute;
+  width: 240px;
+  height: 38px;
+  top: -15px;
+  left: -10px;
+  background-color: var(--wrapping);
+  background-image: var(--paper-pattern);
+  background-size: var(--paper-size, auto);
+  border: 2px solid #00000035;
+  box-shadow: 0 5px 8px #00000030;
+  z-index: 5;
+
+  animation: popLid 0.9s 0.8s
+    ease-in-out forwards;
+}
+
+.present-bow {
+  position: absolute;
+  width: 100px;
+  height: 65px;
+  top: -55px;
+  left: 70px;
+  z-index: 6;
+}
+
+.present-bow svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes popLid {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+
+  20% {
+    transform: translateY(5px) rotate(-5deg);
+  }
+
+  60% {
+    transform:
+      translate(45px, -170px)
+      rotate(25deg);
+
+    opacity: 1;
+  }
+
+  100% {
+    transform:
+      translate(160px, -250px)
+      rotate(65deg);
+
+    opacity: 0;
+  }
+}
+
+/* =========================
+   EXPANDING MESSAGE CARD
+========================= */
+
+.christmas-card {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+
+  width: min(300px, 82vw);
+  min-height: 220px;
+
+  background: #fff4da;
+  color: #00532e;
+
+  border: 2px solid #c4a252;
+  outline: 1px solid #c4a252;
+  outline-offset: -10px;
+
+  padding: 30px 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  box-shadow: 0 8px 30px #00000045;
+
+  opacity: 0;
+  z-index: 2;
+
+  animation: revealCard 1.15s 1.15s
+    cubic-bezier(0.2, 0.8, 0.3, 1)
+    forwards;
+}
+
+.card-heading {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+  color: #9b2025;
+}
+
+.card-message {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+.card-decoration {
+  font-size: 28px;
+  color: #c7a13b;
+  margin-top: 15px;
+}
+
+/* Card rises, expands, and becomes readable */
+
+@keyframes revealCard {
+  0% {
+    opacity: 0;
+
+    transform:
+      translate(-50%, 60px)
+      scale(0.25);
+  }
+
+  25% {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -50px)
+      scale(0.5);
+  }
+
+  65% {
+    z-index: 6;
+
+    transform:
+      translate(-50%, -150px)
+      scale(0.85);
+  }
+
+  85% {
+    z-index: 6;
+
+    transform:
+      translate(-50%, -135px)
+      scale(1.06);
+  }
+
+  100% {
+    opacity: 1;
+    z-index: 6;
+
+    transform:
+      translate(-50%, -125px)
+      scale(1);
+  }
+}
+
+/* =========================
+   SPARKLE EXPLOSION
+========================= */
+
+.gift-sparkle {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  color: #ffe49a;
+  pointer-events: none;
+  z-index: 10;
+
+  animation: giftSparkle 1.5s
+    ease-out both;
+}
+
+@keyframes giftSparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  20% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate(var(--spark-x), var(--spark-y))
+      rotate(180deg)
+      scale(0.5);
+  }
+}
+
+/* =========================
+   POPUP BUTTONS
+========================= */
+
+.close-gift {
+  position: absolute;
+  top: -10px;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  background: #ffffff15;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  color: #fff4da;
+  font-size: 25px;
+  z-index: 15;
+}
+
+.close-gift:hover {
+  background: #ffffff35;
+}
+
+.unwrap-another {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+
+  background: #00532e;
+  color: #fff4da;
+
+  border: 1px solid #d8ad39;
+  border-radius: 3px;
+
+  padding: 15px;
+
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+
+  opacity: 0;
+
+  animation: showUnwrapButton 0.5s
+    2.3s forwards;
+}
+
+@keyframes showUnwrapButton {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.unwrap-another:hover {
+  background: #d8ad39;
+  color: #00532e;
+}
+
+/* =========================
+   CHRISTMAS CELEBRATION
+========================= */
+
+.sparkle {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  z-index: 20;
+
+  animation: sparkleFall 4s
+    linear forwards;
+}
+
+@keyframes sparkleFall {
+  to {
+    transform:
+      translateY(110vh)
+      rotate(360deg);
+
+    opacity: 0;
+  }
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  border-top: 1px solid #ffffff30;
+}
+
+/* =========================
+   MOBILE STYLING
+========================= */
+
+@media (max-width: 500px) {
+
+  .logo {
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    font-size: 10px;
+  }
+
+  .tree {
+    gap: 3px;
+  }
+
+  .controls {
+    gap: 7px;
+  }
+
+  .control-button {
+    padding: 10px;
+    font-size: 10px;
+  }
+
+  .card-message {
+    font-size: 22px;
+  }
+
+}
+
+@media (max-height: 520px) {
+
+  .gift-popup {
+    transform: scale(0.75);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pattern {
+    animation: none;
+  }
+
+  .snowflake {
+    animation-duration: 20s !important;
+  }
+
+  .gift-overlay *,
+  .gift.unwrapping,
+  .shaking,
+  .sparkle {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="pattern"></div>
+<div class="grain"></div>
+
+<!-- NAVIGATION -->
+
+
+<nav class="creative-coding-nav">
+
+  <a href="#experience" class="logo">
+    CHRISTMAS MAGIC
+  </a>
+
+  <div class="nav-links">
+
+    <a href="index.html" class="creative-nav-link">
+      OPTICAL PATTERN
+    </a>
+
+    <a href="selfportrait.html" class="creative-nav-link">
+      SELF PORTRAIT
+    </a>
+
+    <a href="Generativedesign.html" class="creative-nav-link active">
+      GENERATIVE DESIGN
+    </a>
+
+    <a href="Autonomoussystem.html" class="creative-nav-link">
+      AUTONOMOUS SYSTEM
+    </a>
+
+    <a href="datasketch.html" class="creative-nav-link">
+      DATA SKETCH
+    </a>
+
+  </div>
+
+</nav>
+
+
+<!-- MAIN EXPERIENCE -->
+
+<main id="experience">
+
+  <p class="eyebrow">
+    A LITTLE CHRISTMAS MAGIC
+  </p>
+
+  <h1>Let It Snow.</h1>
+
+  <p class="subtitle">
+    SHAKE · UNWRAP · MAKE A WISH
+  </p>
+
+  <!-- SNOW GLOBE -->
+
+  <div class="snowglobe" id="snowglobe">
+
+    <div class="globe" id="globe">
+
+      <div class="ground"></div>
+
+      <div class="tree" id="tree">
+
+        <button
+          class="star"
+          id="star"
+          aria-label="Light the Christmas star"
+          aria-pressed="false">
+          ★
+        </button>
+
+      </div>
+
+      <div
+        class="snow-container"
+        id="snow">
+      </div>
+
+    </div>
+
+    <!-- SNOW GLOBE BASE -->
+
+    <div class="base">
+
+      <button
+        class="nameplate"
+        id="celebrate">
+
+        MERRY CHRISTMAS
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- BUTTONS -->
+
+  <div class="controls">
+
+    <button
+      class="control-button"
+      id="shakeButton">
+
+      ❄ SHAKE GLOBE
+
+    </button>
+
+    <button
+      class="control-button"
+      id="lightButton"
+      aria-pressed="false">
+
+      ☆ LIGHT THE TREE
+
+    </button>
+
+    <button
+      class="control-button"
+      id="resetButton">
+
+      ↻ RESET
+
+    </button>
+
+  </div>
+
+  <p
+    class="message"
+    id="message"
+    aria-live="polite">
+
+    Every present holds a little Christmas magic.
+
+  </p>
+
+  <p class="gift-counter" id="giftCounter">
+
+    0 OF 15 PRESENTS UNWRAPPED
+
+  </p>
+
+</main>
+
+<footer>
+
+  MADE WITH A LITTLE CHRISTMAS MAGIC
+
+</footer>
+
+<!-- PRESENT POPUP -->
+
+<dialog
+  class="gift-overlay"
+  id="giftOverlay"
+  aria-label="Christmas present">
+
+  <div
+    class="gift-popup"
+    id="giftPopup">
+  </div>
+
+</dialog>
+
+<script>
+
+/* =========================
+   GET WEBSITE ELEMENTS
+========================= */
+
+const tree =
+  document.getElementById("tree");
+
+const globe =
+  document.getElementById("globe");
+
+const snowglobe =
+  document.getElementById("snowglobe");
+
+const snow =
+  document.getElementById("snow");
+
+const star =
+  document.getElementById("star");
+
+const message =
+  document.getElementById("message");
+
+const giftOverlay =
+  document.getElementById("giftOverlay");
+
+const giftPopup =
+  document.getElementById("giftPopup");
+
+const giftCounter =
+  document.getElementById("giftCounter");
+
+const lightButton =
+  document.getElementById("lightButton");
+
+let lastOpenedGift = null;
+let isOpening = false;
+let openingTimer;
+let snowTimer;
+
+const openedGifts = new Set();
+
+/* =========================
+   CHRISTMAS SAYINGS
+========================= */
+
+const christmasMessages = [
+
+  "May your days be merry and bright.",
+
+  "The best gifts are the memories we make.",
+
+  "Make a Christmas wish!",
+
+  "Joy looks good on you.",
+
+  "You are someone's favorite gift.",
+
+  "Find magic in the little things.",
+
+  "May your holidays sparkle.",
+
+  "Good things come wrapped in love.",
+
+  "Wishing you a season full of joy.",
+
+  "Take time to enjoy the magic.",
+
+  "Home is where Christmas is.",
+
+  "A little kindness goes a long way.",
+
+  "Let your heart be light.",
+
+  "Believe in the magic of Christmas.",
+
+  "Have yourself a merry little Christmas."
+
+];
+
+/* =========================
+   PRESENT COLORS
+========================= */
+
+const patterns = [
+  "vertical",
+  "horizontal",
+  "diagonal",
+  "dots"
+];
+
+const giftColors = [
+
+  "red",
+
+  "green", "red",
+
+  "green", "green", "red",
+
+  "red", "green", "red", "green",
+
+  "green", "green", "green", "red", "green"
+
+];
+
+/* =========================
+   CREATE CHRISTMAS TREE
+========================= */
+
+let giftIndex = 0;
+
+for (let row = 1; row <= 5; row++) {
+
+  const giftRow =
+    document.createElement("div");
+
+  giftRow.classList.add("gift-row");
+
+  for (let column = 0; column < row; column++) {
+
+    const gift =
+      document.createElement("button");
+
+    const index = giftIndex;
+
+    gift.classList.add(
+      "gift",
+      giftColors[index],
+      patterns[index % patterns.length]
+    );
+
+    gift.setAttribute(
+      "aria-label",
+      `Unwrap present ${index + 1}`
+    );
+
+    gift.addEventListener("click", function(event) {
+
+      event.stopPropagation();
+
+      if (isOpening || giftOverlay.open) {
+        return;
+      }
+
+      isOpening = true;
+
+      gift.classList.add("unwrapping");
+
+      openingTimer = setTimeout(function() {
+
+        gift.classList.remove("unwrapping");
+
+        openPresent(index, gift);
+
+      }, 350);
+
+    });
+
+    giftRow.appendChild(gift);
+
+    giftIndex++;
+
+  }
+
+  tree.appendChild(giftRow);
+
+}
+
+const trunk =
+  document.createElement("div");
+
+trunk.classList.add("trunk");
+
+tree.appendChild(trunk);
+
+/* =========================
+   OPEN AND EXPAND PRESENT
+========================= */
+
+function openPresent(index, originalGift) {
+
+  lastOpenedGift = originalGift;
+
+  const giftRect =
+    originalGift.getBoundingClientRect();
+
+  const originalStyle =
+    getComputedStyle(originalGift);
+
+  const wrappingColor =
+    originalStyle.backgroundColor;
+
+  const wrappingPattern =
+    originalStyle.backgroundImage;
+
+  const wrappingSize =
+    originalStyle.backgroundSize;
+
+  giftPopup.innerHTML = `
+
+    <button
+      class="close-gift"
+      aria-label="Close present">
+
+      ×
+
+    </button>
+
+    <div class="expanded-gift">
+
+      <div class="present-inside"></div>
+
+      <div class="christmas-card">
+
+        <div class="card-heading">
+
+          A CHRISTMAS WISH
+
+        </div>
+
+        <div class="card-message"></div>
+
+        <div class="card-decoration">
+
+          ✦
+
+        </div>
+
+      </div>
+
+      <div class="present-body"></div>
+
+      <div class="present-lid">
+
+        <div class="present-bow">
+
+          <svg viewBox="0 0 100 65">
+
+            <path
+              d="
+                M50 35
+                C5 45, 0 0, 28 10
+                Q50 20, 50 35
+                C95 45, 100 0, 72 10
+                Q50 20, 50 35
+                M50 35
+                Q25 45, 35 62
+                M50 35
+                Q75 45, 65 62
+              "
+              fill="none"
+              stroke="#e9c65c"
+              stroke-width="7"
+              stroke-linecap="round"
+            />
+
+          </svg>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <button class="unwrap-another">
+
+      UNWRAP ANOTHER PRESENT
+
+    </button>
+
+  `;
+
+  /* Add the Christmas saying */
+
+  giftPopup.querySelector(".card-message")
+    .textContent = christmasMessages[index];
+
+  const expandedGift =
+    giftPopup.querySelector(".expanded-gift");
+
+  /* Match the original wrapping paper */
+
+  expandedGift.style.setProperty(
+    "--wrapping",
+    wrappingColor
+  );
+
+  expandedGift.style.setProperty(
+    "--paper-pattern",
+    wrappingPattern
+  );
+
+  expandedGift.style.setProperty(
+    "--paper-size",
+    wrappingSize
+  );
+
+  /* Open the popup */
+
+  giftOverlay.showModal();
+
+  document.body.style.overflow = "hidden";
+
+  /* Find the original present position */
+
+  const popupRect =
+    giftPopup.getBoundingClientRect();
+
+  const popupScale =
+    popupRect.width / giftPopup.offsetWidth;
+
+  const targetX =
+    popupRect.left + popupRect.width / 2;
+
+  const targetY =
+    popupRect.top +
+    (giftPopup.offsetHeight - 140) * popupScale;
+
+  const startX =
+    (giftRect.left + giftRect.width / 2 -
+    targetX) / popupScale;
+
+  const startY =
+    (giftRect.top + giftRect.height / 2 -
+    targetY) / popupScale;
+
+  const startScale =
+    giftRect.width / (220 * popupScale);
+
+  expandedGift.style.setProperty(
+    "--start-x",
+    startX + "px"
+  );
+
+  expandedGift.style.setProperty(
+    "--start-y",
+    startY + "px"
+  );
+
+  expandedGift.style.setProperty(
+    "--start-scale",
+    startScale
+  );
+
+  /* Mark the original present as opened */
+
+  originalGift.classList.add("opened");
+
+  originalGift.style.visibility = "hidden";
+
+  openedGifts.add(index);
+
+  updateGiftCounter();
+
+  /* Generate gold sparkles */
+
+  createGiftSparkles();
+
+  /* Close buttons */
+
+  giftPopup.querySelector(".close-gift")
+    .addEventListener("click", closePresent);
+
+  giftPopup.querySelector(".unwrap-another")
+    .addEventListener("click", closePresent);
+
+  giftPopup.querySelector(".close-gift").focus();
+
+}
+
+/* =========================
+   PRESENT SPARKLES
+========================= */
+
+function createGiftSparkles() {
+
+  const symbols = ["✦", "✧", "★", "·"];
+
+  for (let i = 0; i < 40; i++) {
+
+    const sparkle =
+      document.createElement("span");
+
+    sparkle.classList.add("gift-sparkle");
+
+    sparkle.textContent =
+      symbols[
+        Math.floor(
+          Math.random() * symbols.length
+        )
+      ];
+
+    const angle =
+      Math.random() * Math.PI * 2;
+
+    const distance =
+      Math.random() * 170 + 80;
+
+    const x =
+      Math.cos(angle) * distance;
+
+    const y =
+      Math.sin(angle) * distance;
+
+    sparkle.style.setProperty(
+      "--spark-x",
+      x + "px"
+    );
+
+    sparkle.style.setProperty(
+      "--spark-y",
+      y + "px"
+    );
+
+    sparkle.style.fontSize =
+      Math.random() * 18 + 8 + "px";
+
+    sparkle.style.animationDelay =
+      0.9 + Math.random() * 0.3 + "s";
+
+    giftPopup.appendChild(sparkle);
+
+  }
+
+}
+
+/* =========================
+   CLOSE PRESENT
+========================= */
+
+function closePresent() {
+
+  if (giftOverlay.open) {
+
+    giftOverlay.close();
+
+  }
+
+}
+
+giftOverlay.addEventListener("close", function() {
+
+  giftPopup.innerHTML = "";
+
+  document.body.style.overflow = "";
+
+  isOpening = false;
+
+  if (lastOpenedGift) {
+
+    lastOpenedGift.style.visibility = "";
+
+    lastOpenedGift.focus();
+
+    lastOpenedGift = null;
+
+  }
+
+  if (openedGifts.size === 15) {
+
+    showMessage(
+      "You've unwrapped all the Christmas magic!"
+    );
+
+    setTreeLight(true);
+
+  }
+
+});
+
+/* Click outside the gift to close */
+
+giftOverlay.addEventListener("click", function(event) {
+
+  if (event.target === giftOverlay) {
+
+    closePresent();
+
+  }
+
+});
+
+/* Escape key closes the popup */
+
+giftOverlay.addEventListener("cancel", function(event) {
+
+  event.preventDefault();
+
+  closePresent();
+
+});
+
+/* =========================
+   PRESENT COUNTER
+========================= */
+
+function updateGiftCounter() {
+
+  giftCounter.textContent =
+    `${openedGifts.size} OF 15 PRESENTS UNWRAPPED`;
+
+}
+
+/* =========================
+   GENERATE FALLING SNOW
+========================= */
+
+function createSnow(amount) {
+
+  snow.innerHTML = "";
+
+  for (let i = 0; i < amount; i++) {
+
+    const flake =
+      document.createElement("div");
+
+    flake.classList.add("snowflake");
+
+    const size =
+      Math.random() * 4 + 1;
+
+    flake.style.width =
+      size + "px";
+
+    flake.style.height =
+      size + "px";
+
+    flake.style.left =
+      Math.random() * 100 + "%";
+
+    flake.style.opacity =
+      Math.random() * 0.7 + 0.3;
+
+    flake.style.animationDuration =
+      Math.random() * 5 + 2 + "s";
+
+    flake.style.animationDelay =
+      -Math.random() * 7 + "s";
+
+    snow.appendChild(flake);
+
+  }
+
+}
+
+createSnow(45);
+
+/* =========================
+   DISPLAY MESSAGE
+========================= */
+
+function showMessage(text) {
+
+  message.classList.remove("animate");
+
+  void message.offsetWidth;
+
+  message.textContent = text;
+
+  message.classList.add("animate");
+
+}
+
+/* =========================
+   SHAKE SNOW GLOBE
+========================= */
+
+function shakeGlobe() {
+
+  snowglobe.classList.remove("shaking");
+
+  void snowglobe.offsetWidth;
+
+  snowglobe.classList.add("shaking");
+
+  createSnow(150);
+
+  showMessage(
+    "A little snowfall makes everything magical."
+  );
+
+  clearTimeout(snowTimer);
+
+  snowTimer = setTimeout(function() {
+
+    createSnow(45);
+
+  }, 6500);
+
+}
+
+globe.addEventListener("click", shakeGlobe);
+
+document.getElementById("shakeButton")
+  .addEventListener("click", shakeGlobe);
+
+/* =========================
+   LIGHT CHRISTMAS TREE
+========================= */
+
+function setTreeLight(isLit) {
+
+  star.classList.toggle("lit", isLit);
+
+  star.setAttribute(
+    "aria-pressed",
+    String(isLit)
+  );
+
+  lightButton.setAttribute(
+    "aria-pressed",
+    String(isLit)
+  );
+
+}
+
+function lightTree(event) {
+
+  event.stopPropagation();
+
+  const isLit =
+    !star.classList.contains("lit");
+
+  setTreeLight(isLit);
+
+  if (isLit) {
+
+    showMessage(
+      "Make a wish upon the Christmas star."
+    );
+
+  } else {
+
+    showMessage(
+      "Even the smallest light can brighten the season."
+    );
+
+  }
+
+}
+
+star.addEventListener("click", lightTree);
+
+lightButton.addEventListener("click", lightTree);
+
+/* =========================
+   CHRISTMAS CELEBRATION
+========================= */
+
+function celebrateChristmas() {
+
+  shakeGlobe();
+
+  setTreeLight(true);
+
+  showMessage(
+    "Merry Christmas and a Happy New Year!"
+  );
+
+  const symbols = ["✦", "★", "❄", "✧"];
+
+  for (let i = 0; i < 65; i++) {
+
+    const sparkle =
+      document.createElement("div");
+
+    sparkle.classList.add("sparkle");
+
+    sparkle.textContent =
+      symbols[
+        Math.floor(
+          Math.random() * symbols.length
+        )
+      ];
+
+    sparkle.style.left =
+      Math.random() * 100 + "vw";
+
+    sparkle.style.color =
+      Math.random() > 0.5
+        ? "#ffe39a"
+        : "#ffffff";
+
+    sparkle.style.fontSize =
+      Math.random() * 18 + 8 + "px";
+
+    sparkle.style.animationDelay =
+      Math.random() * 2 + "s";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(function() {
+
+      sparkle.remove();
+
+    }, 6500);
+
+  }
+
+}
+
+document.getElementById("celebrate")
+  .addEventListener("click", celebrateChristmas);
+
+/* =========================
+   RESET WEBSITE
+========================= */
+
+document.getElementById("resetButton")
+  .addEventListener("click", function() {
+
+    clearTimeout(snowTimer);
+
+    clearTimeout(openingTimer);
+
+    closePresent();
+
+    isOpening = false;
+
+    openedGifts.clear();
+
+    updateGiftCounter();
+
+    createSnow(45);
+
+    setTreeLight(false);
+
+    document.querySelectorAll(".gift")
+      .forEach(function(gift) {
+
+        gift.classList.remove("opened");
+
+        gift.classList.remove("unwrapping");
+
+        gift.style.visibility = "";
+
+      });
+
+    document.querySelectorAll(".sparkle")
+      .forEach(function(sparkle) {
+
+        sparkle.remove();
+
+      });
+
+    showMessage(
+      "Every present holds a little Christmas magic."
+    );
+
+  });
+
+/* =========================
+   BACKGROUND MOUSE MOVEMENT
+========================= */
+
+document.addEventListener("mousemove", function(event) {
+
+  if (
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  ) {
+    return;
+  }
+
+  const x =
+    (event.clientX / window.innerWidth - 0.5) * 15;
+
+  const y =
+    (event.clientY / window.innerHeight - 0.5) * 15;
+
+  document.querySelector(".pattern")
+    .style.transform =
+      `translate(${x}px, ${y}px)`;
+
+});
+
+</script>
+
+</body>
+</html>
