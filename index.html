@@ -113,6 +113,110 @@
         padding: 30px 12px 60px;
       }
     }
+
+    /* =========================
+   FIXED NAVIGATION STYLING
+========================= */
+
+.creative-coding-nav {
+  position: relative;
+  z-index: 1000;
+  pointer-events: auto;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  width: 100%;
+  padding: 25px 5%;
+  gap: 25px;
+
+  background: #00532e;
+  border-bottom: 3px solid #d8ad39;
+}
+
+.creative-coding-nav .logo {
+  color: #fff5d9;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.creative-coding-nav .nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.creative-coding-nav a {
+  position: relative;
+  z-index: 1001;
+  pointer-events: auto;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.creative-coding-nav .creative-nav-link {
+  color: #fff5d9;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 8px 0;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.creative-coding-nav a:hover,
+.creative-coding-nav a.active {
+  color: #d8ad39;
+}
+
+.creative-nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #d8ad39;
+  transition: width 0.3s ease;
+  pointer-events: none;
+}
+
+.creative-nav-link:hover::after,
+.creative-nav-link.active::after {
+  width: 100%;
+}
+
+/* Prevent decorative layers from blocking links */
+
+.pattern,
+.grain,
+.snow-container,
+.snowflake,
+.sparkle {
+  pointer-events: none !important;
+}
+
+/* Mobile navigation */
+
+@media (max-width: 1000px) {
+  .creative-coding-nav {
+    flex-direction: column;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .creative-coding-nav .nav-links {
+    gap: 15px;
+  }
+}
   </style>
 </head>
 
@@ -129,29 +233,29 @@
 
 <nav class="creative-coding-nav">
 
-  <a href="christmas.html" class="logo">
+  <a href="./christmas.html" class="logo active">
     CHRISTMAS MAGIC
   </a>
 
   <div class="nav-links">
 
-    <a href="index.html" class="creative-nav-link">
+    <a href="./index.html" class="creative-nav-link">
       OPTICAL PATTERN
     </a>
 
-    <a href="selfportrait.html" class="creative-nav-link">
+    <a href="./selfportrait.html" class="creative-nav-link">
       SELF PORTRAIT
     </a>
 
-    <a href="Generativedesign.html" class="creative-nav-link active">
+    <a href="./Generativedesign.html" class="creative-nav-link">
       GENERATIVE DESIGN
     </a>
 
-    <a href="Autonomoussystem.html" class="creative-nav-link">
+    <a href="./Autonomoussystem.html" class="creative-nav-link">
       AUTONOMOUS SYSTEM
     </a>
 
-    <a href="datasketch.html" class="creative-nav-link">
+    <a href="./datasketch.html" class="creative-nav-link">
       DATA SKETCH
     </a>
 
